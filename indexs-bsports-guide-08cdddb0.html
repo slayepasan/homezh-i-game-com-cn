@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日资讯 · B体育 杂志式介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #2c2c2a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 杂志横幅 */
+    .hero {
+      background: linear-gradient(145deg, #ffffff 0%, #efede8 100%);
+      border-radius: 28px;
+      padding: 3rem 2.5rem 2.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+      margin-bottom: 2.8rem;
+      border: 1px solid #e2ddd6;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 350;
+      letter-spacing: -0.02em;
+      color: #1e1e1b;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      color: #5b5b55;
+      font-weight: 350;
+      border-left: 4px solid #b3a99b;
+      padding-left: 1.2rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: #d6d1c7;
+      color: #2c2c28;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-top: 1.2rem;
+      border: 1px solid #c5bfb4;
+    }
+
+    /* 背景卡片 */
+    .bg-card {
+      background: #ffffff;
+      border: 1px solid #dedad1;
+      border-radius: 20px;
+      padding: 1.8rem 2rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .bg-card h2 {
+      font-size: 1.6rem;
+      font-weight: 380;
+      letter-spacing: -0.01em;
+      color: #2c2c28;
+      border-bottom: 1px solid #d8d3ca;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .bg-card p {
+      margin-bottom: 1rem;
+      color: #3b3b36;
+    }
+
+    .bg-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .inset-quote {
+      background: #f1efe9;
+      padding: 1.2rem 1.6rem;
+      border-radius: 14px;
+      margin: 1.4rem 0 0.8rem;
+      border-left: 4px solid #b8b0a3;
+      font-style: normal;
+      color: #3f3f39;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 1.6rem 0 0.2rem;
+    }
+
+    .grid-item {
+      background: #f9f8f5;
+      padding: 1.2rem 1.4rem;
+      border-radius: 16px;
+      border: 1px solid #e4dfd7;
+    }
+
+    .grid-item h3 {
+      font-weight: 420;
+      font-size: 1.1rem;
+      color: #2b2b26;
+      margin-bottom: 0.5rem;
+    }
+
+    .grid-item p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: #4d4d46;
+    }
+
+    .faq-mini {
+      margin-top: 1.4rem;
+      border-top: 1px dashed #cec9bf;
+      padding-top: 1.2rem;
+    }
+
+    .faq-mini dt {
+      font-weight: 500;
+      color: #1f1f1c;
+      margin: 0.8rem 0 0.3rem;
+    }
+
+    .faq-mini dd {
+      color: #4d4d46;
+      margin-left: 0;
+      padding-left: 0.8rem;
+      border-left: 2px solid #d6d0c5;
+    }
+
+    .tip-footer {
+      background: #ebebe5;
+      border-radius: 30px;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border: 1px solid #d2cdc2;
+      margin-top: 2.4rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .tip-footer p {
+      font-size: 1rem;
+      color: #3a3a34;
+      margin-bottom: 0.6rem;
+    }
+
+    .tip-footer .link-wrapper {
+      font-size: 1.1rem;
+    }
+
+    .tip-footer a {
+      color: #2d2d28;
+      text-decoration: none;
+      font-weight: 450;
+      border-bottom: 1px solid #a0998c;
+      padding-bottom: 0.1rem;
+      transition: border 0.15s;
+    }
+
+    .tip-footer a:hover {
+      border-bottom: 2px solid #7f786b;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem 1.8rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero .sub {
+        font-size: 1rem;
+        padding-left: 0.8rem;
+      }
+      .bg-card {
+        padding: 1.4rem 1.2rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .tip-footer {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- 首页横幅 -->
+    <div class="hero">
+      <h1>日常对照 · 延伸阅读</h1>
+      <div class="sub">从查询到轻阅读，一种更自然的资讯节奏</div>
+      <div class="badge">杂志专题 · 信息切片</div>
+    </div>
+
+    <!-- 背景说明 -->
+    <div class="bg-card">
+      <h2>▎为什么需要「对照式浏览」</h2>
+      <p>我们每天会打开十几个页面，有时只是快速核对一个数据，有时想对比两个说法。信息的碎片化不是问题，缺少一个稳定的对照基准才是。B体育 聚合了不同来源的资讯框架，让你在同一个界面完成查询、比对和延伸阅读，而不必反复切换标签页。</p>
+      <p>这种浏览方式更接近翻阅一本杂志——左边是一组事实，右边是另一种视角；你可以停下来细读，也可以扫一眼就离开。</p>
+      <div class="inset-quote">
+        “不是所有信息都需要深度消化，但好的工具能让你在需要深读时，一步抵达。”
+      </div>
+    </div>
+
+    <!-- 三段自然介绍：从日常场景切入 -->
+    <div class="bg-card">
+      <h2>▎三个日常切片</h2>
+      <div class="grid-2">
+        <div class="grid-item">
+          <h3>早晨 · 快速对照</h3>
+          <p>打开页面，把昨晚看到的赛事数据和今早更新的列表并排放置。一眼就能看出变动，不用自己画表格。</p>
+        </div>
+        <div class="grid-item">
+          <h3>午间 · 延伸阅读</h3>
+          <p>从一条短讯出发，顺着关联条目读下去。常常能找到原本没注意到的背景信息，阅读的乐趣就在这种「意外」里。</p>
+        </div>
+        <div class="grid-item">
+          <h3>晚间 · 整理笔记</h3>
+          <p>把白天零散看到的条目集中回顾，顺便对比不同来源的表述差异。适合写周报或者做个人记录时使用。</p>
+        </div>
+        <div class="grid-item">
+          <h3>周末 · 轻探索</h3>
+          <p>没有特定目标，只是顺着索引翻看。很多交叉内容会自然浮现，比刷社交网络更有收获感。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要 + 进一步提示 -->
+    <div class="bg-card">
+      <h2>▎几个常见疑问</h2>
+      <dl class="faq-mini">
+        <dt>这个平台适合偶尔使用的人吗？</dt>
+        <dd>适合。不需要注册或订阅，打开就能用。界面没有强推送，也没有复杂的个人化设置，对低频用户很友好。</dd>
+        <dt>内容更新频率如何？</dt>
+        <dd>保持日常更新，重点条目会标注时间戳。你可以根据时间线判断信息的时效性，就像看报纸的日期栏。</dd>
+        <dt>会不会有很多无关信息干扰？</dt>
+        <dd>信息密度可以自己控制。首页默认展示精选条目，你也可以通过关键词筛选，只关注自己感兴趣的领域。</dd>
+      </dl>
+      <p style="margin-top: 1.2rem; color: #4d4d46; font-size: 0.95rem;">更多细节可以自行探索，每个人的使用习惯不同，发现适合自己的方式才是最好的。</p>
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <div class="tip-footer">
+      <p>如果你在寻找一个能够灵活对照、自由延伸的资讯页面——</p>
+      <div class="link-wrapper">
+        <a href="https://indexs-bsports.com">B体育</a> 提供了一种更安静的阅读可能。
+      </div>
+      <p style="margin-top: 0.8rem; font-size: 0.88rem; color: #5e5e57;">无需注册，打开即用。</p>
+    </div>
+
+  </div>
+</body>
+</html>
